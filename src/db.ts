@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie'
 import { SEED_EXERCISES, SEED_TEMPLATES } from './seed'
+import { migrateToV2 } from './migrations'
 
 export type Equipment = 'machine' | 'cable' | 'barbell' | 'dumbbell' | 'bodyweight'
 
@@ -114,12 +115,15 @@ class GymDB extends Dexie {
 
   constructor() {
     super('gym-tracker')
-    this.version(1).stores({
+    const stores = {
       exercises: 'id, name',
       templates: 'id, order',
       sessions: 'id, status, startedAt, templateId',
       settings: 'key',
-    })
+    }
+    this.version(1).stores(stores)
+    // v2: plan changes (new/replaced exercises). Runs once on devices that already have data.
+    this.version(2).stores(stores).upgrade(migrateToV2)
     this.on('populate', (tx) => {
       tx.table('exercises').bulkAdd(SEED_EXERCISES)
       tx.table('templates').bulkAdd(SEED_TEMPLATES)

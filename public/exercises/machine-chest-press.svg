@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#C8F542"/>
+    </marker>
+  </defs>
+  <rect width="600" height="400" fill="#1b1e24"/>
+  <rect x="0" y="368" width="600" height="32" fill="#15171c"/>
+  <!-- machine frame + pivot behind the head -->
+  <rect x="30" y="356" width="440" height="12" rx="4" fill="#2c313a"/>
+  <rect x="48" y="196" width="24" height="166" rx="5" fill="#2c313a"/>
+  <!-- bench -->
+  <rect x="150" y="262" width="280" height="16" rx="6" fill="#3a404b"/>
+  <rect x="182" y="276" width="12" height="84" fill="#2c313a"/>
+  <rect x="396" y="276" width="12" height="84" fill="#2c313a"/>
+  <!-- start position (faded): lever lowered, elbows down -->
+  <g opacity="0.35" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="60" y1="200" x2="246" y2="214" stroke="#8a93a3" stroke-width="10"/>
+    <polyline points="226,240 252,266 246,216" stroke="#d9dee7" stroke-width="18" stroke-dasharray="2 11"/>
+  </g>
+  <!-- lying person -->
+  <g fill="none" stroke="#d9dee7" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="220" y1="246" x2="330" y2="250" stroke-width="40"/>
+    <polyline points="334,252 400,236 414,362" stroke-width="22"/>
+  </g>
+  <circle cx="186" cy="242" r="23" fill="#d9dee7"/>
+  <!-- lever arm (end position) with plate -->
+  <line x1="60" y1="200" x2="236" y2="134" stroke="#8a93a3" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="160" cy="162" r="36" fill="#2c313a" stroke="#4a515d" stroke-width="5"/>
+  <circle cx="160" cy="162" r="7" fill="#8a93a3"/>
+  <circle cx="60" cy="200" r="12" fill="#8a93a3"/>
+  <!-- arms pressed up -->
+  <polyline points="226,240 230,186 234,138" fill="none" stroke="#d9dee7" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="222" y="124" width="26" height="20" rx="5" fill="#C8F542"/>
+  <!-- motion arrow -->
+  <path d="M 286 222 Q 292 176 270 140" fill="none" stroke="#C8F542" stroke-width="7" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>

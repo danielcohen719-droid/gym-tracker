@@ -1287,3 +1287,41 @@ button.row:active {
     animation: none;
   }
 }
+
+/* ---------- v2: rest flash, sound mode, wake hint ---------- */
+.rest-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  background: var(--accent);
+  opacity: 0;
+  animation: flash 0.6s ease-in-out 5;
+}
+@keyframes flash {
+  50% {
+    opacity: 0.38;
+  }
+}
+.sound-mode {
+  padding: 4px 0 12px;
+  border-bottom: 1px solid var(--border);
+}
+.wake-hint {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.link-btn {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 2px 0;
+  font-weight: 800;
+  text-decoration: underline;
+  color: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rest-flash {
+    animation: none;
+    opacity: 0.25;
+  }
+}

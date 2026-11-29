@@ -4,7 +4,9 @@ import { db } from '../db'
 import { useConfirm, useToast } from '../components/Feedback'
 import { Icon } from '../components/Icon'
 import { Toggle } from '../components/Toggle'
+import { haptic, playBeep } from '../lib/alerts'
 import { exportBackup, readBackup, restoreBackup } from '../lib/backup'
+import { wakeLockSupported } from '../lib/wakelock'
 import { daysSince, relDay, shortDate } from '../lib/format'
 import { isStandalone } from '../lib/hooks'
 import { setSetting, useSettings } from '../lib/settings'
@@ -121,18 +123,49 @@ export default function Settings() {
           <Icon name="timer" /> טיימר מנוחה
         </div>
         <Toggle label="צליל בסיום המנוחה" value={settings.sound} onChange={(v) => setSetting('sound', v)} />
+        {settings.sound && (
+          <div className="sound-mode">
+            <div className="seg">
+              <button className={settings.soundMode === 'loud' ? 'on' : ''} onClick={() => setSetting('soundMode', 'loud')}>
+                חזק – גם במצב שקט
+              </button>
+              <button className={settings.soundMode === 'mix' ? 'on' : ''} onClick={() => setSetting('soundMode', 'mix')}>
+                עם מוזיקה
+              </button>
+            </div>
+            <span className="hint">
+              {settings.soundMode === 'loud'
+                ? 'הצפצוף נשמע גם כשהאייפון על שקט, אבל עשוי לעצור לרגע מוזיקה שמתנגנת.'
+                : 'הצפצוף מתנגן מעל המוזיקה, אבל לא יישמע כשהאייפון על שקט.'}
+            </span>
+          </div>
+        )}
         <Toggle
-          label="רטט בסיום המנוחה"
-          hint="באייפון: רטט קצר (iOS 18 ומעלה)"
+          label="רטט"
+          hint="באייפון: רטט קצר כשמסמנים סט. בסוף המנוחה אפל לא מאפשרת רטט לאפליקציות רשת – לכן יש צפצוף והבהוב מסך."
           value={settings.vibration}
           onChange={(v) => setSetting('vibration', v)}
         />
         <Toggle
           label="השאר מסך דלוק באימון"
-          hint="מומלץ – כשהמסך כבוי הטיימר לא יכול לצפצף"
+          hint={
+            wakeLockSupported()
+              ? 'נתמך במכשיר הזה. כשהמסך כבוי הטיימר לא יכול לצפצף.'
+              : 'לא נתמך במכשיר הזה (נדרש iOS 18.4 ומעלה). כוון נעילה אוטומטית ל-5 דקות בהגדרות האייפון.'
+          }
           value={settings.keepAwake}
           onChange={(v) => setSetting('keepAwake', v)}
         />
+        <button
+          className="btn btn-block mt"
+          onClick={async () => {
+            if (settings.vibration) haptic()
+            const ok = await playBeep(settings.soundMode)
+            toast(ok ? 'אמור להישמע צפצוף 🔔' : 'הדפדפן חסם את הצליל – נסה שוב')
+          }}
+        >
+          <Icon name="timer" /> נסה צליל ורטט
+        </button>
       </section>
 
       <section className="card">

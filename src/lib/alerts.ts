@@ -1,74 +1,150 @@
 // Sound + vibration for the end of the rest timer.
 //
-// iPhone notes:
-// - Safari on iOS has no navigator.vibrate. On iOS 18+ toggling a hidden
-//   <input type="checkbox" switch> produces a short haptic tap, used as a fallback.
-// - Web Audio must be "unlocked" by a user tap, so unlockAudio() is called when a set is marked done.
-//   The end beep is then scheduled on the audio clock so it fires on time even if JS timers lag.
+// iPhone facts this is built around:
+// - Web Audio is muted by the silent switch, so the beep is a regular <audio> element (a generated WAV),
+//   which iOS plays even in silent mode ("loud" mode). "mix" mode keeps other music playing instead,
+//   but then the silent switch mutes the beep.
+// - iOS only lets a page start sound after the user has tapped once, so primeAudio() is called on taps
+//   (marking a set done, +30). It plays the element muted for a moment, which unlocks it for later.
+// - Safari on iPhone has no vibration API. On iOS 18+ toggling a hidden <input switch> gives a short
+//   haptic tap, but only inside a tap — so we can buzz when a set is marked done, not when rest ends.
 
-type AudioCtor = typeof AudioContext
+export type SoundMode = 'loud' | 'mix'
+
+let el: HTMLAudioElement | null = null
 let ctx: AudioContext | null = null
-let scheduled: OscillatorNode[] = []
 
-export function unlockAudio() {
-  try {
-    if (!ctx) {
-      const AC: AudioCtor | undefined =
-        window.AudioContext ?? (window as unknown as { webkitAudioContext?: AudioCtor }).webkitAudioContext
-      if (!AC) return
-      // Mix with music the user is listening to instead of stopping it.
-      const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession
-      if (session) session.type = 'transient'
-      ctx = new AC()
+function makeBeepWav(): Blob {
+  const sr = 24000
+  // [seconds, frequency] — a short silent lead so priming never makes a sound
+  const parts: [number, number][] = [
+    [0.25, 0],
+    [0.16, 1050],
+    [0.09, 0],
+    [0.16, 1050],
+    [0.09, 0],
+    [0.38, 1400],
+    [0.1, 0],
+  ]
+  const total = Math.round(parts.reduce((s, [d]) => s + d, 0) * sr)
+  const buf = new ArrayBuffer(44 + total * 2)
+  const v = new DataView(buf)
+  const str = (o: number, s: string) => {
+    for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i))
+  }
+  str(0, 'RIFF')
+  v.setUint32(4, 36 + total * 2, true)
+  str(8, 'WAVE')
+  str(12, 'fmt ')
+  v.setUint32(16, 16, true)
+  v.setUint16(20, 1, true)
+  v.setUint16(22, 1, true)
+  v.setUint32(24, sr, true)
+  v.setUint32(28, sr * 2, true)
+  v.setUint16(32, 2, true)
+  v.setUint16(34, 16, true)
+  str(36, 'data')
+  v.setUint32(40, total * 2, true)
+  let i = 0
+  for (const [d, f] of parts) {
+    const n = Math.round(d * sr)
+    for (let k = 0; k < n; k++, i++) {
+      let s = 0
+      if (f) {
+        const env = Math.min(1, k / (0.008 * sr), (n - k) / (0.02 * sr))
+        const t = (2 * Math.PI * f * k) / sr
+        s = (0.62 * Math.sin(t) + 0.22 * Math.sin(2 * t) + 0.12 * Math.sin(3 * t)) * env
+      }
+      v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, s)) * 32767, true)
     }
-    if (ctx.state === 'suspended') void ctx.resume()
-    const buf = ctx.createBuffer(1, 1, 22050)
-    const src = ctx.createBufferSource()
-    src.buffer = buf
-    src.connect(ctx.destination)
-    src.start(0)
+  }
+  return new Blob([buf], { type: 'audio/wav' })
+}
+
+function setSessionType(mode: SoundMode) {
+  const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession
+  if (!session) return
+  try {
+    session.type = mode === 'mix' ? 'ambient' : 'playback'
+  } catch {
+    /* not supported */
+  }
+}
+
+function element(): HTMLAudioElement {
+  if (!el) {
+    el = new Audio(URL.createObjectURL(makeBeepWav()))
+    el.preload = 'auto'
+    el.setAttribute('playsinline', '')
+  }
+  return el
+}
+
+/** Call inside a tap: unlocks sound so it can play later without a tap. */
+export function primeAudio(mode: SoundMode) {
+  try {
+    setSessionType(mode)
+    const a = element()
+    if (a.paused) {
+      a.muted = true
+      a.play()
+        .then(() => {
+          a.pause()
+          a.currentTime = 0
+          a.muted = false
+        })
+        .catch(() => {
+          a.muted = false
+        })
+    }
+    // Web Audio fallback, unlocked by the same tap
+    if (!ctx) {
+      const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+      if (AC) ctx = new AC()
+    }
+    if (ctx && ctx.state !== 'running') void ctx.resume().catch(() => {})
   } catch {
     /* audio not available */
   }
 }
 
-/** Schedule 3 short beeps at wall-clock time `atMs`. Replaces any earlier schedule. */
-export function scheduleBeep(atMs: number) {
-  cancelBeep()
-  if (!ctx) return
-  const delay = (atMs - Date.now()) / 1000
-  if (delay < -0.5) return
-  if (ctx.state === 'suspended') void ctx.resume()
-  const t0 = ctx.currentTime + Math.max(0, delay)
-  for (let i = 0; i < 3; i++) {
-    const t = t0 + i * 0.28
-    const osc = ctx.createOscillator()
-    const gain = ctx.createGain()
-    osc.type = 'sine'
-    osc.frequency.value = i === 2 ? 1320 : 880
-    gain.gain.setValueAtTime(0.0001, t)
-    gain.gain.exponentialRampToValueAtTime(0.6, t + 0.02)
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.2)
-    osc.connect(gain).connect(ctx.destination)
-    osc.start(t)
-    osc.stop(t + 0.22)
-    scheduled.push(osc)
+function webAudioBeep(): boolean {
+  if (!ctx) return false
+  try {
+    if (ctx.state !== 'running') void ctx.resume()
+    const t0 = ctx.currentTime + 0.05
+    ;[0, 0.25, 0.5].forEach((d, i) => {
+      const osc = ctx!.createOscillator()
+      const gain = ctx!.createGain()
+      osc.frequency.value = i === 2 ? 1400 : 1050
+      gain.gain.setValueAtTime(0.0001, t0 + d)
+      gain.gain.exponentialRampToValueAtTime(0.7, t0 + d + 0.02)
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.2)
+      osc.connect(gain).connect(ctx!.destination)
+      osc.start(t0 + d)
+      osc.stop(t0 + d + 0.22)
+    })
+    return true
+  } catch {
+    return false
   }
 }
 
-export function cancelBeep() {
-  for (const o of scheduled) {
-    try {
-      o.stop()
-      o.disconnect()
-    } catch {
-      /* already stopped */
-    }
+/** Play the end-of-rest beep. Resolves true if some sound was started. */
+export async function playBeep(mode: SoundMode): Promise<boolean> {
+  setSessionType(mode)
+  const a = element()
+  try {
+    a.muted = false
+    a.currentTime = 0
+    await a.play()
+    return true
+  } catch {
+    return webAudioBeep()
   }
-  scheduled = []
 }
 
-function iosHapticTap() {
+function iosSwitchTap() {
   try {
     const label = document.createElement('label')
     const input = document.createElement('input')
@@ -84,10 +160,17 @@ function iosHapticTap() {
   }
 }
 
-export function vibrate() {
+/** Short buzz — call inside a tap (works on Android and iOS 18+). */
+export function haptic() {
+  if (typeof navigator.vibrate === 'function') navigator.vibrate(35)
+  else iosSwitchTap()
+}
+
+/** Longer buzz for the end of rest (Android; on iPhone it only works inside a tap). */
+export function alertVibrate() {
   if (typeof navigator.vibrate === 'function') {
-    navigator.vibrate([250, 120, 250, 120, 400])
+    navigator.vibrate([300, 150, 300, 150, 500])
     return
   }
-  ;[0, 180, 360, 540].forEach((d) => window.setTimeout(iosHapticTap, d))
+  ;[0, 160, 320].forEach((d) => window.setTimeout(iosSwitchTap, d))
 }

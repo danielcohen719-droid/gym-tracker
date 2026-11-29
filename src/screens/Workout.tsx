@@ -8,7 +8,7 @@ import { RestTimer } from '../components/RestTimer'
 import { SetsText } from '../components/SetsText'
 import { Sheet } from '../components/Sheet'
 import { Stepper } from '../components/Stepper'
-import { cancelBeep, unlockAudio } from '../lib/alerts'
+import { haptic, primeAudio } from '../lib/alerts'
 import { clock, kg, relDay, stopwatch } from '../lib/format'
 import { useNow } from '../lib/hooks'
 import { go } from '../lib/router'
@@ -29,7 +29,14 @@ export default function Workout() {
   const cards = useRef(new Map<string, HTMLElement>())
   const firstScroll = useRef(true)
 
-  useWakeLock(!!settings?.keepAwake && !!s)
+  const wake = useWakeLock(!!settings?.keepAwake && !!s)
+  const [wakeHintClosed, setWakeHintClosed] = useState(() => {
+    try {
+      return sessionStorage.getItem('wakeHintClosed') === '1'
+    } catch {
+      return false
+    }
+  })
 
   useEffect(() => {
     void getActiveSession().then(setS)
@@ -75,7 +82,8 @@ export default function Workout() {
     if (!set.done) {
       if ((set.reps ?? 0) <= 0) return toast('צריך להזין מספר חזרות')
       if (set.weight == null && se.equipment !== 'bodyweight') return toast('צריך להזין משקל')
-      unlockAudio()
+      primeAudio(settings.soundMode)
+      if (settings.vibration) haptic()
     }
     // will this tap finish the whole workout?
     const allDone =
@@ -194,7 +202,6 @@ export default function Workout() {
         danger: true,
       })
       if (ok) {
-        cancelBeep()
         await db.sessions.delete(s.id)
         go('/', { replace: true })
       }
@@ -212,7 +219,6 @@ export default function Workout() {
     final.finishedAt = Date.now()
     final.rest = null
     for (const e of final.exercises) e.sets = e.sets.filter((x) => x.done).map(({ touched: _t, ...rest }) => rest)
-    cancelBeep()
     await db.sessions.put(final)
     go(`/summary/${final.id}`, { replace: true })
   }
@@ -225,7 +231,6 @@ export default function Workout() {
       danger: true,
     })
     if (!ok) return
-    cancelBeep()
     await db.sessions.delete(s.id)
     go('/', { replace: true })
   }
@@ -421,6 +426,29 @@ export default function Workout() {
         <div style={{ width: `${totalSets ? (doneCount / totalSets) * 100 : 0}%` }} />
       </div>
 
+      {(wake === 'unsupported' || wake === 'failed') && !wakeHintClosed && (
+        <div className="callout warn wake-hint">
+          <Icon name="alert" size={20} />
+          <span>
+            המכשיר לא מאפשר לאפליקציה להשאיר את המסך דלוק. אם המסך ננעל במנוחה – הטיימר לא יצפצף. כדאי לכוון באייפון:
+            הגדרות ← תצוגה ובהירות ← נעילה אוטומטית ← 5 דקות.
+            <button
+              className="link-btn"
+              onClick={() => {
+                setWakeHintClosed(true)
+                try {
+                  sessionStorage.setItem('wakeHintClosed', '1')
+                } catch {
+                  /* ignore */
+                }
+              }}
+            >
+              הבנתי
+            </button>
+          </span>
+        </div>
+      )}
+
       {s.exercises.map(renderCard)}
 
       <button className="btn btn-ghost btn-block danger-text" onClick={cancelWorkout}>
@@ -431,15 +459,17 @@ export default function Workout() {
         <RestTimer
           rest={s.rest}
           sound={settings.sound}
+          soundMode={settings.soundMode}
           vibration={settings.vibration}
-          onAdd={() =>
+          onAdd={() => {
+            primeAudio(settings.soundMode)
             update((d) => {
               if (!d.rest) return
               const base = Math.max(d.rest.endsAt, Date.now())
               d.rest.endsAt = base + 30000
               d.rest.duration = Math.max(d.rest.duration, (d.rest.endsAt - Date.now()) / 1000)
             })
-          }
+          }}
           onSkip={() => update((d) => void (d.rest = null))}
           onClear={() => update((d) => void (d.rest = null))}
         />

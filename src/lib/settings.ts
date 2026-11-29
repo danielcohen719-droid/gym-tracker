@@ -3,6 +3,8 @@ import { db } from '../db'
 
 export const SETTINGS_DEFAULTS = {
   sound: true,
+  /** loud = heard even in silent mode (may pause music); mix = plays over music, muted by the silent switch */
+  soundMode: 'loud' as 'loud' | 'mix',
   vibration: true,
   keepAwake: true,
   lastBackupAt: 0,

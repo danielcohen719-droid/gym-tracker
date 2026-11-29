@@ -1,18 +1,34 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
-/** Keep the screen on while `enabled` (so the rest timer can beep). */
-export function useWakeLock(enabled: boolean) {
+export type WakeLockState = 'off' | 'active' | 'unsupported' | 'failed'
+
+export const wakeLockSupported = () => typeof navigator !== 'undefined' && 'wakeLock' in navigator
+
+/** Keep the screen on while `enabled` (so the rest timer can beep). Returns what actually happened. */
+export function useWakeLock(enabled: boolean): WakeLockState {
+  const [state, setState] = useState<WakeLockState>('off')
   useEffect(() => {
-    if (!enabled || !('wakeLock' in navigator)) return
+    if (!enabled) {
+      setState('off')
+      return
+    }
+    if (!wakeLockSupported()) {
+      setState('unsupported')
+      return
+    }
     let lock: WakeLockSentinel | null = null
     let cancelled = false
     const request = async () => {
       try {
         const l = await navigator.wakeLock.request('screen')
-        if (cancelled) void l.release()
-        else lock = l
+        if (cancelled) {
+          void l.release()
+          return
+        }
+        lock = l
+        setState('active')
       } catch {
-        /* denied or unsupported */
+        if (!cancelled) setState('failed')
       }
     }
     void request()
@@ -26,4 +42,5 @@ export function useWakeLock(enabled: boolean) {
       void lock?.release().catch(() => {})
     }
   }, [enabled])
+  return state
 }

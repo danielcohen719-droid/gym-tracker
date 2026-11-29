@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#C8F542"/>
+    </marker>
+  </defs>
+  <rect width="600" height="400" fill="#1b1e24"/>
+  <rect x="0" y="368" width="600" height="32" fill="#15171c"/>
+  <!-- cable column, pulley at shoulder height -->
+  <rect x="48" y="36" width="46" height="334" rx="6" fill="#2c313a"/>
+  <rect x="58" y="230" width="26" height="120" rx="4" fill="#3a404b"/>
+  <circle cx="108" cy="150" r="13" fill="#8a93a3"/>
+  <circle cx="108" cy="150" r="5" fill="#2c313a"/>
+  <!-- legs -->
+  <g fill="none" stroke="#d9dee7" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="282,248 262,306 250,362"/>
+    <polyline points="286,248 304,306 320,362"/>
+  </g>
+  <!-- support arm holding the column -->
+  <polyline points="228,176 164,190 100,186" fill="none" stroke="#8f97a5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- torso leaning forward + head -->
+  <line x1="228" y1="174" x2="282" y2="244" stroke="#d9dee7" stroke-width="46" stroke-linecap="round"/>
+  <circle cx="204" cy="146" r="25" fill="#d9dee7"/>
+  <!-- start position (faded): elbow bent, hand under the body -->
+  <g opacity="0.45" fill="none" stroke-linecap="round">
+    <line x1="108" y1="150" x2="258" y2="254" stroke="#9aa3b2" stroke-width="3"/>
+    <line x1="285" y1="205" x2="258" y2="254" stroke="#1b1e24" stroke-width="18" stroke-dasharray="2 11"/>
+  </g>
+  <!-- cable to the hand (end position) -->
+  <line x1="108" y1="150" x2="346" y2="236" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round"/>
+  <!-- working arm: upper arm pinned back, forearm fully extended -->
+  <polyline points="232,180 285,205 346,236" fill="none" stroke="#1b1e24" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="232,180 285,205 346,236" fill="none" stroke="#eef1f5" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="346" cy="236" r="11" fill="#C8F542"/>
+  <circle cx="285" cy="205" r="5" fill="#C8F542"/>
+  <!-- motion arrow -->
+  <path d="M 247 276 A 80 80 0 0 0 352 249" fill="none" stroke="#C8F542" stroke-width="7" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>

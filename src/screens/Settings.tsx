@@ -208,6 +208,10 @@ export default function Settings() {
             <a href="https://www.flickr.com/photos/121183998@N08/43893699911">Cable Hammer Curls from Stretch Position</a>” by
             personaltrainertoronto, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped.
           </p>
+          <p dir="ltr">
+            Cable Kickback: screenshots from “The Best &amp; Worst TRICEPS Exercises (Ranked Using Science)” by Jeff Nippard
+            (YouTube), personal reference.
+          </p>
           <p>איורי SVG: נוצרו עבור האפליקציה.</p>
         </div>
       </section>

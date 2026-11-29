@@ -71,3 +71,10 @@ export async function migrateToV3(tx: Transaction) {
     if (seed?.images) await exercises.update(id, { images: seed.images })
   }
 }
+
+/** v4 (Nov 2026) – Cable Kickback: photo + cues following Jeff Nippard's version. */
+export async function migrateToV4(tx: Transaction) {
+  const exercises = tx.table<Exercise, string>('exercises')
+  const seed = SEED_EXERCISES.find((e) => e.id === 'cable-kickback')
+  if (seed) await exercises.update('cable-kickback', { images: seed.images, cues: seed.cues })
+}

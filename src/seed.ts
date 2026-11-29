@@ -156,7 +156,7 @@ export const SEED_EXERCISES: Exercise[] = [
     name: 'Chest-Supported T-Bar Row (Wide Grip)',
     equipment: 'machine',
     increment: 2.5,
-    images: ['exercises/chest-supported-t-bar-row.webp'],
+    images: photos('chest-supported-t-bar-row'),
     cues: [
       'חזה צמוד לכרית, אחיזה רחבה בידיות החיצוניות',
       'משוך מרפקים לצדדים ולאחור וקרב שכמות בסוף',
@@ -192,7 +192,7 @@ export const SEED_EXERCISES: Exercise[] = [
     name: 'Bayesian Cable Curl',
     equipment: 'cable',
     increment: 2.5,
-    images: ['exercises/bayesian-curl.svg'],
+    images: photos('bayesian-curl'),
     cues: [
       'גב לכבל, גלגלת נמוכה, צעד קדימה כך שהיד נמתחת מאחורי הגוף',
       'המרפק נשאר מאחורי הגוף וקבוע – כופף רק מהמרפק',

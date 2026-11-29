@@ -191,7 +191,25 @@ export default function Settings() {
             להתקנה באייפון: פתח ב-Safari ← כפתור השיתוף ⬆️ ← "הוסף למסך הבית".
           </p>
         )}
-        <p className="muted small mt">תמונות התרגילים: free-exercise-db (נחלת הכלל).</p>
+        <div className="credits muted small mt">
+          <b>קרדיטים לתמונות</b>
+          <p>
+            רוב התמונות: <a href="https://github.com/yuhonas/free-exercise-db">free-exercise-db</a> (נחלת הכלל).
+          </p>
+          <p dir="ltr">
+            T-Bar Row: frames from “
+            <a href="https://commons.wikimedia.org/wiki/File:How_to_properly_do_Machine_T-Bar_Rows.webm">
+              How to properly do Machine T-Bar Rows
+            </a>
+            ” by Colossus Fitness, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, cropped.
+          </p>
+          <p dir="ltr">
+            Bayesian Curl: “
+            <a href="https://www.flickr.com/photos/121183998@N08/43893699911">Cable Hammer Curls from Stretch Position</a>” by
+            personaltrainertoronto, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped.
+          </p>
+          <p>איורי SVG: נוצרו עבור האפליקציה.</p>
+        </div>
       </section>
 
       <button className="btn btn-ghost btn-block danger-text" onClick={resetAll}>

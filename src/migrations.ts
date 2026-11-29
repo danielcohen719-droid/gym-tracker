@@ -60,3 +60,14 @@ export async function migrateToV2(tx: Transaction) {
     await templates.put({ ...t, exercises: list })
   }
 }
+
+/** v3 (Nov 2026) – real two-frame photos for the T-bar and Bayesian curl. */
+const IMAGES_V3 = ['chest-supported-t-bar-row', 'bayesian-curl']
+
+export async function migrateToV3(tx: Transaction) {
+  const exercises = tx.table<Exercise, string>('exercises')
+  for (const id of IMAGES_V3) {
+    const seed = SEED_EXERCISES.find((e) => e.id === id)
+    if (seed?.images) await exercises.update(id, { images: seed.images })
+  }
+}

@@ -78,3 +78,10 @@ export async function migrateToV4(tx: Transaction) {
   const seed = SEED_EXERCISES.find((e) => e.id === 'cable-kickback')
   if (seed) await exercises.update('cable-kickback', { images: seed.images, cues: seed.cues })
 }
+
+/** v5 (Nov 2026) – Cable Kickback: start/end frames instead of a two-angle collage. */
+export async function migrateToV5(tx: Transaction) {
+  const exercises = tx.table<Exercise, string>('exercises')
+  const seed = SEED_EXERCISES.find((e) => e.id === 'cable-kickback')
+  if (seed) await exercises.update('cable-kickback', { images: seed.images })
+}

@@ -119,7 +119,7 @@ export const SEED_EXERCISES: Exercise[] = [
     name: 'Cable Kickback',
     equipment: 'cable',
     increment: 2.5,
-    images: ['exercises/cable-kickback.webp'],
+    images: photos('cable-kickback'),
     cues: [
       'גלגלת בגובה הכתף. עמוד ליד המכונה, אחוז בה ביד הקרובה והישען מעט החוצה',
       'הכבל עובר לרוחב הגוף; המרפק של היד העובדת צמוד לצד ומעט מאחורי הגוף',

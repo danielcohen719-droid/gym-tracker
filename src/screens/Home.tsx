@@ -11,7 +11,7 @@ import { setSetting, useSettings } from '../lib/settings'
 import { sessionSetCount } from '../lib/stats'
 import { nextTemplate, startWorkout } from '../lib/workout'
 
-const MONTH = 30 * 24 * 3600 * 1000
+const BACKUP_EVERY = 7 * 24 * 3600 * 1000 // weekly reminder
 const WEEK_TARGET = 4
 
 export default function Home() {
@@ -46,7 +46,7 @@ export default function Home() {
   // Gentle monthly backup reminder
   const firstAt = done.length ? done[done.length - 1].startedAt : 0
   const since = settings.lastBackupAt || firstAt
-  const backupDue = done.length > 0 && now - since > MONTH && now > settings.backupSnoozeUntil
+  const backupDue = done.length > 0 && now - since > BACKUP_EVERY && now > settings.backupSnoozeUntil
   const showInstall = !hideInstall && isIOS() && !isStandalone()
 
   const start = async () => {
@@ -168,7 +168,7 @@ export default function Home() {
             >
               גבה עכשיו
             </button>
-            <button className="btn btn-sm btn-ghost" onClick={() => setSetting('backupSnoozeUntil', Date.now() + 7 * 86400000)}>
+            <button className="btn btn-sm btn-ghost" onClick={() => setSetting('backupSnoozeUntil', Date.now() + 2 * 86400000)}>
               אחר כך
             </button>
           </div>

@@ -82,7 +82,7 @@ export default function Settings() {
           <Icon name="download" /> גיבוי
         </div>
         <p className="muted small">
-          הנתונים שמורים רק במכשיר הזה. אם מוחקים את האפליקציה או את נתוני Safari – הם נעלמים. כדאי לגבות פעם בחודש
+          הנתונים שמורים רק במכשיר הזה. אם מוחקים את האפליקציה או את נתוני Safari – הם נעלמים. כדאי לגבות פעם בשבוע (או בסוף כל אימון)
           ולשמור את הקובץ ב"קבצים" (iCloud Drive).
         </p>
         <div className="kv">

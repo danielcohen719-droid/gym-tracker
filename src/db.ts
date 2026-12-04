@@ -1,6 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie'
 import { SEED_EXERCISES, SEED_TEMPLATES } from './seed'
-import { migrateToV2, migrateToV3, migrateToV4, migrateToV5 } from './migrations'
+import { migrateToV2, migrateToV3, migrateToV4, migrateToV5, migrateToV6 } from './migrations'
 
 export type Equipment = 'machine' | 'cable' | 'barbell' | 'dumbbell' | 'bodyweight'
 
@@ -130,6 +130,8 @@ class GymDB extends Dexie {
     this.version(4).stores(stores).upgrade(migrateToV4)
     // v5: kickback start/end frames
     this.version(5).stores(stores).upgrade(migrateToV5)
+    // v6: plan tweaks (Dec 2026)
+    this.version(6).stores(stores).upgrade(migrateToV6)
     this.on('populate', (tx) => {
       tx.table('exercises').bulkAdd(SEED_EXERCISES)
       tx.table('templates').bulkAdd(SEED_TEMPLATES)

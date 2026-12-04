@@ -85,3 +85,53 @@ export async function migrateToV5(tx: Transaction) {
   const seed = SEED_EXERCISES.find((e) => e.id === 'cable-kickback')
   if (seed) await exercises.update('cable-kickback', { images: seed.images })
 }
+
+/**
+ * v6 (Dec 2026) – plan tweaks: back to dumbbell curls, seated chest press,
+ * standing calf raise in A, more sets for chest/shoulders/triceps, 90s biceps rest.
+ */
+const REPLACE_V6: Record<string, { to: string; patch?: Patch }> = {
+  'bayesian-curl': { to: 'incline-dumbbell-curl', patch: { sets: 3, rest: 90 } },
+  'cable-rope-hammer-curl': { to: 'hammer-curl', patch: { sets: 3, rest: 90 } },
+  'machine-chest-press': { to: 'seated-chest-press' },
+}
+const PATCH_V6: Record<string, Patch> = {
+  'pec-deck': { sets: 3 },
+  'db-shoulder-press': { sets: 3 },
+  'overhead-cable-triceps-extension': { sets: 3 },
+  'cable-triceps-pushdown': { sets: 3 },
+  'cable-kickback': { sets: 3 },
+  'machine-preacher-curl': { rest: 90 },
+  'machine-ab-crunch': { sets: 3 },
+}
+const INSERT_V6 = [
+  {
+    exerciseId: 'standing-calf-raise',
+    after: ['leg-extension', 'seated-leg-curl'],
+    row: { sets: 3, repMin: 10, repMax: 15, rest: 60 },
+  },
+]
+
+export async function migrateToV6(tx: Transaction) {
+  const exercises = tx.table<Exercise, string>('exercises')
+  const templates = tx.table<Template, string>('templates')
+
+  const have = new Set(await exercises.toCollection().primaryKeys())
+  const missing = SEED_EXERCISES.filter((e) => !have.has(e.id))
+  if (missing.length) await exercises.bulkAdd(missing)
+
+  for (const t of await templates.toArray()) {
+    const list: TemplateExercise[] = t.exercises.map((te) => {
+      const r = REPLACE_V6[te.exerciseId]
+      const moved = r ? { ...te, ...r.patch, exerciseId: r.to } : te
+      return { ...moved, ...PATCH_V6[moved.exerciseId] }
+    })
+    for (const ins of INSERT_V6) {
+      if (list.some((x) => x.exerciseId === ins.exerciseId)) continue
+      const anchor = ins.after.map((a) => list.findIndex((x) => x.exerciseId === a)).find((i) => i !== -1)
+      if (anchor === undefined) continue
+      list.splice(anchor + 1, 0, { key: uid(), exerciseId: ins.exerciseId, ...ins.row })
+    }
+    await templates.put({ ...t, exercises: list })
+  }
+}

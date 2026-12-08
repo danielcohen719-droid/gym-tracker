@@ -212,7 +212,7 @@ export default function Settings() {
             Cable Kickback: screenshots from “The Best &amp; Worst TRICEPS Exercises (Ranked Using Science)” by Jeff Nippard
             (YouTube), personal reference.
           </p>
-          <p dir="ltr">Sulek Curl: frames from the YouTube Short “Trying Sam Sulek’s Forearm Workout” by @ZBgyming, personal reference.</p>
+          <p dir="ltr">Sulek Curl: frames from the YouTube Short “Sam’s SMART Forearm BURNER” (@SamSulek_Life), caption removed, personal reference.</p>
           <p>איורי SVG: נוצרו עבור האפליקציה.</p>
         </div>
       </section>

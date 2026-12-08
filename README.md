@@ -3,13 +3,15 @@
 אפליקציית מעקב אימונים אישית (PWA) לאייפון. עובדת בלי אינטרנט, הנתונים נשמרים רק במכשיר.
 
 - **טכנולוגיה:** React + Vite + TypeScript, ‏Dexie (IndexedDB), ‏vite-plugin-pwa (Service Worker)
-- **תמונות תרגילים:** רובן מ-[free-exercise-db](https://github.com/yuhonas/free-exercise-db) (נחלת הכלל). איורי ה-SVG (Cable Lateral Raise, Machine Chest Press) נוצרו עבור האפליקציה.
+- **תמונות תרגילים:** רובן מ-[free-exercise-db](https://github.com/yuhonas/free-exercise-db) (נחלת הכלל). איורי ה-SVG (Standing Lateral Raise Machine ועוד) נוצרו עבור האפליקציה.
 
 ### Image credits
 
 - **Chest-Supported T-Bar Row** – frames from “[How to properly do Machine T-Bar Rows](https://commons.wikimedia.org/wiki/File:How_to_properly_do_Machine_T-Bar_Rows.webm)” by Colossus Fitness, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), via Wikimedia Commons. Frames extracted and cropped.
 - **Bayesian Cable Curl** – “[Cable Hammer Curls from Stretch Position](https://www.flickr.com/photos/121183998@N08/43893699911)” (2 photos) by personaltrainertoronto, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Flickr. Cropped.
 - **Lat Pulldown** – free-exercise-db “Close-Grip Front Lat Pulldown” (public domain), cropped.
+- **Single-Arm Sulek Curl** – cropped screenshot of a TikTok video provided by the app's owner; personal reference.
+- **Cable Curl (Short Bar)** – free-exercise-db “Standing Biceps Cable Curl” (public domain), cropped.
 - **Cable Kickback** – two frames (start and end of the rep) from “The Best & Worst TRICEPS Exercises (Ranked Using Science)” by Jeff Nippard (YouTube), cropped; used for personal reference by the app's owner.
 
 ## הרצה מקומית במחשב

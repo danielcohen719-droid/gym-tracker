@@ -1,6 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie'
 import { SEED_EXERCISES, SEED_TEMPLATES } from './seed'
-import { migrateToV2, migrateToV3, migrateToV4, migrateToV5, migrateToV6 } from './migrations'
+import { migrateToV2, migrateToV3, migrateToV4, migrateToV5, migrateToV6, migrateToV7 } from './migrations'
 
 export type Equipment = 'machine' | 'cable' | 'barbell' | 'dumbbell' | 'bodyweight'
 
@@ -33,6 +33,8 @@ export interface Exercise {
   note?: string
   /** image paths relative to the app base; 2 frames are animated */
   images?: string[]
+  /** weight to pre-fill the first time the exercise is done (no history yet) */
+  startWeight?: number
 }
 
 /** One exercise slot inside a workout template. */
@@ -132,6 +134,8 @@ class GymDB extends Dexie {
     this.version(5).stores(stores).upgrade(migrateToV5)
     // v6: plan tweaks (Dec 2026)
     this.version(6).stores(stores).upgrade(migrateToV6)
+    // v7: lateral raise machine, short-bar cable curl, Sulek curl, rest/sets tweaks
+    this.version(7).stores(stores).upgrade(migrateToV7)
     this.on('populate', (tx) => {
       tx.table('exercises').bulkAdd(SEED_EXERCISES)
       tx.table('templates').bulkAdd(SEED_TEMPLATES)

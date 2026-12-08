@@ -100,11 +100,11 @@ export default function Workout() {
       t.done = true
       t.doneAt = Date.now()
       if (t.weight == null) t.weight = 0
-      // carry this set's values forward to the next sets the user hasn't touched
+      // Fill only EMPTY fields in the next sets; never overwrite a value that is already there.
       for (let k = si + 1; k < e.sets.length; k++) {
         const n = e.sets[k]
         if (n.done || n.touched) continue
-        if (t.touched || n.weight == null) n.weight = t.weight
+        if (n.weight == null) n.weight = t.weight
         if (n.reps == null) n.reps = t.reps
       }
       if (e.sets.every((x) => x.done)) {

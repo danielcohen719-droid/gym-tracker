@@ -32,7 +32,7 @@ export async function startWorkout(templateId: string): Promise<void> {
     }
     const sets: SetLog[] = Array.from({ length: te.sets }, (_, k) => {
       const p = prevSets[k] ?? prevSets[prevSets.length - 1]
-      return { weight: p?.weight ?? null, reps: p?.reps ?? null, done: false }
+      return { weight: p?.weight ?? ex?.startWeight ?? null, reps: p?.reps ?? null, done: false }
     })
     const increment = ex?.increment ?? 2.5
 

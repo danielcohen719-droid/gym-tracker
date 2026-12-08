@@ -135,3 +135,37 @@ export async function migrateToV6(tx: Transaction) {
     await templates.put({ ...t, exercises: list })
   }
 }
+
+/**
+ * v7 (Dec 2026) – standing lateral raise machine, cable curl with short bar,
+ * Sulek curl for forearms, 90s triceps rest, 3 sets of lat pulldown.
+ */
+const REPLACE_V7: Record<string, { to: string; patch?: Patch }> = {
+  'cable-lateral-raise': { to: 'standing-lateral-raise-machine' },
+  'machine-preacher-curl': { to: 'cable-curl-short-bar' },
+  'db-wrist-curl': { to: 'sulek-curl' },
+}
+const PATCH_V7: Record<string, Patch> = {
+  'overhead-cable-triceps-extension': { rest: 90 },
+  'cable-triceps-pushdown': { rest: 90 },
+  'cable-kickback': { rest: 90 },
+  'lat-pulldown': { sets: 3 },
+}
+
+export async function migrateToV7(tx: Transaction) {
+  const exercises = tx.table<Exercise, string>('exercises')
+  const templates = tx.table<Template, string>('templates')
+
+  const have = new Set(await exercises.toCollection().primaryKeys())
+  const missing = SEED_EXERCISES.filter((e) => !have.has(e.id))
+  if (missing.length) await exercises.bulkAdd(missing)
+
+  for (const t of await templates.toArray()) {
+    const list: TemplateExercise[] = t.exercises.map((te) => {
+      const r = REPLACE_V7[te.exerciseId]
+      const moved = r ? { ...te, ...r.patch, exerciseId: r.to } : te
+      return { ...moved, ...PATCH_V7[moved.exerciseId] }
+    })
+    await templates.put({ ...t, exercises: list })
+  }
+}

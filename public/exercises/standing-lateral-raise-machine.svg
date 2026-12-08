@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#C8F542"/>
+    </marker>
+  </defs>
+  <rect width="600" height="400" fill="#1b1e24"/>
+  <rect x="0" y="368" width="600" height="32" fill="#15171c"/>
+  <!-- machine: central column, footplate -->
+  <rect x="286" y="34" width="28" height="322" rx="5" fill="#2c313a"/>
+  <rect x="246" y="28" width="108" height="30" rx="5" fill="#3a404b"/>
+  <rect x="196" y="352" width="208" height="14" rx="4" fill="#8a93a3"/>
+  <!-- start position (faded): arms down at the sides -->
+  <g opacity="0.35" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="258" y1="150" x2="238" y2="270" stroke="#8a93a3" stroke-width="10"/>
+    <line x1="342" y1="150" x2="362" y2="270" stroke="#8a93a3" stroke-width="10"/>
+    <polyline points="262,152 250,212 242,266" stroke="#d9dee7" stroke-width="18" stroke-dasharray="2 11"/>
+    <polyline points="338,152 350,212 358,266" stroke="#d9dee7" stroke-width="18" stroke-dasharray="2 11"/>
+  </g>
+  <!-- lever arms (end position) with plates -->
+  <g stroke-linecap="round">
+    <line x1="258" y1="150" x2="136" y2="170" stroke="#8a93a3" stroke-width="10"/>
+    <line x1="342" y1="150" x2="464" y2="170" stroke="#8a93a3" stroke-width="10"/>
+  </g>
+  <circle cx="190" cy="161" r="28" fill="#2c313a" stroke="#4a515d" stroke-width="5"/>
+  <circle cx="410" cy="161" r="28" fill="#2c313a" stroke="#4a515d" stroke-width="5"/>
+  <circle cx="258" cy="150" r="10" fill="#8a93a3"/>
+  <circle cx="342" cy="150" r="10" fill="#8a93a3"/>
+  <!-- person (front view) -->
+  <g fill="none" stroke="#d9dee7" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="288" y1="250" x2="284" y2="352" stroke-width="22"/>
+    <line x1="312" y1="250" x2="316" y2="352" stroke-width="22"/>
+    <path d="M262 146 L338 146 L324 254 L276 254 Z" fill="#d9dee7" stroke-width="12"/>
+    <line x1="300" y1="112" x2="300" y2="138" stroke-width="16"/>
+  </g>
+  <circle cx="300" cy="88" r="26" fill="#d9dee7"/>
+  <!-- arms raised to shoulder height, slight elbow bend -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="264,152 204,160 146,170" stroke="#1b1e24" stroke-width="28"/>
+    <polyline points="336,152 396,160 454,170" stroke="#1b1e24" stroke-width="28"/>
+    <polyline points="264,152 204,160 146,170" stroke="#eef1f5" stroke-width="18"/>
+    <polyline points="336,152 396,160 454,170" stroke="#eef1f5" stroke-width="18"/>
+  </g>
+  <rect x="128" y="160" width="22" height="22" rx="5" fill="#C8F542"/>
+  <rect x="450" y="160" width="22" height="22" rx="5" fill="#C8F542"/>
+  <!-- shoulder-height guide + motion arrows -->
+  <line x1="80" y1="152" x2="520" y2="152" stroke="#C8F542" stroke-width="2" stroke-dasharray="6 8" opacity="0.5"/>
+  <path d="M 228 290 Q 140 280 132 200" fill="none" stroke="#C8F542" stroke-width="7" stroke-linecap="round" marker-end="url(#ah)"/>
+  <path d="M 372 290 Q 460 280 468 200" fill="none" stroke="#C8F542" stroke-width="7" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>

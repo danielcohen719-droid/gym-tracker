@@ -212,6 +212,7 @@ export default function Settings() {
             Cable Kickback: screenshots from “The Best &amp; Worst TRICEPS Exercises (Ranked Using Science)” by Jeff Nippard
             (YouTube), personal reference.
           </p>
+          <p dir="ltr">Sulek Curl: cropped screenshot of a TikTok video (provided by the app owner), personal reference.</p>
           <p>איורי SVG: נוצרו עבור האפליקציה.</p>
         </div>
       </section>

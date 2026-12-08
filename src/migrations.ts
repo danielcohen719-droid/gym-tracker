@@ -169,3 +169,10 @@ export async function migrateToV7(tx: Transaction) {
     await templates.put({ ...t, exercises: list })
   }
 }
+
+/** v8 (Dec 2026) – Sulek curl: start/end frames from a demo video instead of the owner's screenshot. */
+export async function migrateToV8(tx: Transaction) {
+  const exercises = tx.table<Exercise, string>('exercises')
+  const seed = SEED_EXERCISES.find((e) => e.id === 'sulek-curl')
+  if (seed) await exercises.update('sulek-curl', { images: seed.images })
+}

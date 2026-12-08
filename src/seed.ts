@@ -241,7 +241,7 @@ export const SEED_EXERCISES: Exercise[] = [
     name: 'Single-Arm Sulek Curl',
     equipment: 'cable',
     increment: 2.5,
-    images: ['exercises/sulek-curl.webp'],
+    images: photos('sulek-curl'),
     cues: [
       'כבל מעל הראש, אחוז בידית ביד אחת והישען עם הזרוע על העמוד',
       'המרפק נשאר קבוע – רק פרק כף היד זז',

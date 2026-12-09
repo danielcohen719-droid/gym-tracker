@@ -2,13 +2,14 @@ import { db, getActiveSession, getDoneSessions, type Session, type SessionExerci
 import { round2 } from './format'
 import { uid } from './id'
 
-/** Owner's rule: suggest more weight from 12 reps in every set (or the top of the range if it is lower). */
+/** Owner's rule: suggest more weight from 12 reps in the first set (or the top of the range if it is lower). */
 const PROGRESSION_REPS = 12
-/** Abs keep the top of their own range. */
-const KEEP_OWN_RANGE = new Set(['machine-ab-crunch', 'cable-crunch'])
+/** Owner's rule: never suggest a weight increase for abs. */
+const NO_SUGGESTION = new Set(['machine-ab-crunch', 'cable-crunch'])
 
-export function progressionReps(exerciseId: string, repMax: number): number {
-  return KEEP_OWN_RANGE.has(exerciseId) ? repMax : Math.min(repMax, PROGRESSION_REPS)
+/** Reps the first set must reach, or null when this exercise never gets a suggestion. */
+export function progressionReps(exerciseId: string, repMax: number): number | null {
+  return NO_SUGGESTION.has(exerciseId) ? null : Math.min(repMax, PROGRESSION_REPS)
 }
 
 /** Next workout in the rotation: the one after the last finished workout. */
@@ -49,7 +50,7 @@ export async function startWorkout(templateId: string): Promise<void> {
     let suggestion: SessionExercise['suggestion']
     const threshold = progressionReps(te.exerciseId, te.repMax)
     const first = prevSets[0]
-    if (first && (first.reps ?? 0) >= threshold) {
+    if (threshold !== null && first && (first.reps ?? 0) >= threshold) {
       suggestion = { weight: round2((first.weight ?? 0) + increment), state: 'open', reps: threshold }
     }
 

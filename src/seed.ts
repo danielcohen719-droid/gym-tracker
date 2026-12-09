@@ -225,15 +225,17 @@ export const SEED_EXERCISES: Exercise[] = [
     ],
   },
   {
+    // Same id as the dumbbell version so the history and pre-filled weights carry over.
     id: 'hammer-curl',
-    name: 'Hammer Curl',
-    equipment: 'dumbbell',
-    increment: 2,
-    images: photos('hammer-curl'),
+    name: 'Cable Hammer Curl (Rope)',
+    equipment: 'cable',
+    increment: 2.5,
+    startWeight: 24.8,
+    images: photos('cable-rope-hammer-curl'),
     cues: [
-      'אחיזה ניטרלית – כפות הידיים פונות זו לזו',
+      'חבל בגלגלת תחתונה, אחיזה ניטרלית – אגודלים למעלה',
       'מרפקים צמודים לגוף, בלי נדנוד',
-      'עלה עד הכתף ורד לאט',
+      'עלה עד הכתפיים ורד לאט עד יישור מלא',
     ],
   },
   {

@@ -1,6 +1,15 @@
 import Dexie, { type EntityTable } from 'dexie'
 import { SEED_EXERCISES, SEED_TEMPLATES } from './seed'
-import { migrateToV2, migrateToV3, migrateToV4, migrateToV5, migrateToV6, migrateToV7, migrateToV8 } from './migrations'
+import {
+  migrateToV2,
+  migrateToV3,
+  migrateToV4,
+  migrateToV5,
+  migrateToV6,
+  migrateToV7,
+  migrateToV8,
+  migrateToV9,
+} from './migrations'
 
 export type Equipment = 'machine' | 'cable' | 'barbell' | 'dumbbell' | 'bodyweight'
 
@@ -138,6 +147,8 @@ class GymDB extends Dexie {
     this.version(7).stores(stores).upgrade(migrateToV7)
     // v8: Sulek curl frames
     this.version(8).stores(stores).upgrade(migrateToV8)
+    // v9: hammer curl on the cable again (keeps history)
+    this.version(9).stores(stores).upgrade(migrateToV9)
     this.on('populate', (tx) => {
       tx.table('exercises').bulkAdd(SEED_EXERCISES)
       tx.table('templates').bulkAdd(SEED_TEMPLATES)

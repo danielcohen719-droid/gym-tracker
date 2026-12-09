@@ -176,3 +176,13 @@ export async function migrateToV8(tx: Transaction) {
   const seed = SEED_EXERCISES.find((e) => e.id === 'sulek-curl')
   if (seed) await exercises.update('sulek-curl', { images: seed.images })
 }
+
+/** v9 (Dec 2026) – hammer curls back on the cable (rope). Same exercise id, so history and pre-fill carry over. */
+export async function migrateToV9(tx: Transaction) {
+  const exercises = tx.table<Exercise, string>('exercises')
+  const seed = SEED_EXERCISES.find((e) => e.id === 'hammer-curl')
+  if (!seed) return
+  const { name, equipment, increment, startWeight, images, cues } = seed
+  if (await exercises.get('hammer-curl')) await exercises.update('hammer-curl', { name, equipment, increment, startWeight, images, cues })
+  else await exercises.add(seed)
+}

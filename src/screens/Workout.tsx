@@ -310,7 +310,7 @@ export default function Workout() {
                   <Icon name="target" size={20} /> זמן להעלות משקל
                 </div>
                 <div>
-                  בפעם הקודמת הגעת ל-{se.suggestion.reps ?? se.repMax} חזרות ומעלה בכל הסטים. הצעה:{' '}
+                  בפעם הקודמת הגעת ל-{se.suggestion.reps ?? se.repMax} חזרות ומעלה בסט הראשון. הצעה:{' '}
                   <b>{kg(se.suggestion.weight)} ק״ג</b>
                   {bw ? ' תוספת' : ''} (<bdi dir="ltr">+{kg(se.increment)}</bdi> ק״ג).
                 </div>

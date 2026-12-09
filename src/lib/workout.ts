@@ -45,12 +45,12 @@ export async function startWorkout(templateId: string): Promise<void> {
     })
     const increment = ex?.increment ?? 2.5
 
-    // Double progression: every target set reached the threshold last time.
+    // Progression (owner's rule): the FIRST set reached the threshold last time -> suggest its weight + increment.
     let suggestion: SessionExercise['suggestion']
     const threshold = progressionReps(te.exerciseId, te.repMax)
-    if (prevSets.length >= te.sets && prevSets.every((x) => (x.reps ?? 0) >= threshold)) {
-      const top = Math.max(...prevSets.map((x) => x.weight ?? 0))
-      suggestion = { weight: round2(top + increment), state: 'open', reps: threshold }
+    const first = prevSets[0]
+    if (first && (first.reps ?? 0) >= threshold) {
+      suggestion = { weight: round2((first.weight ?? 0) + increment), state: 'open', reps: threshold }
     }
 
     return {

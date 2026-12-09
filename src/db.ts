@@ -91,7 +91,8 @@ export interface SessionExercise {
   /** snapshot of the previous time this exercise was done */
   prev?: { date: number; sets: { weight: number | null; reps: number | null }[] }
   /** double-progression suggestion */
-  suggestion?: { weight: number; state: 'open' | 'applied' | 'dismissed' }
+  /** reps = the threshold every set reached last time */
+  suggestion?: { weight: number; state: 'open' | 'applied' | 'dismissed'; reps?: number }
 }
 
 export interface RestState {
